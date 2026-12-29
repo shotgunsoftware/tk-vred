@@ -84,7 +84,7 @@ class VREDLauncher(SoftwareLauncher):
         # classic bootstrap approach.
         self.logger.debug("Preparing VRED Launch...")
         required_env["SGTK_ENGINE"] = self.engine_name
-        required_env["SGTK_CONTEXT"] = sgtk.context.serialize(self.context)
+        required_env["SGTK_CONTEXT"] = self.context.serialize(use_json=True)
 
         # Add the `file to open` to the launch environment
         if file_to_open:
